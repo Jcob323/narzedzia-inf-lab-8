@@ -26,7 +26,7 @@ class Manager:
     def load_additional_data(self):
         self.apartment_events = ApartmentEvent.from_json_file(self.parameters.apartment_events_json_path)
 
-    def generate_apartment_events_report(self, apartment_key: str, only_unsolved: bool = True) -> List[ApartmentEvent]:
+    def generate_apartment_events_report(self, apartment_key: str, only_unsolved: bool = True) -> List[ApartmentEvent]: 
         if apartment_key not in self.apartments:
             raise ValueError("Apartment key does not exist")
         return [

@@ -90,9 +90,14 @@ def test_settlement_creation():
 
 def test_tenants_settlements_creation():
     manager = Manager(Parameters())
+
+    with pytest.raises(ValueError, match="Month must be between 1 and 12"):
+            manager.get_settlement('apart-polanka', 2025, 0)
     
     apartment_settlement = manager.get_settlement('apart-polanka', 2025, 1)
     tenants_settlements = manager.create_tenants_settlements(apartment_settlement)
+    wrong_apart_settlement = manager.get_settlement('apart-polanka-brak', 2025, 1)
+    assert wrong_apart_settlement is None
     assert isinstance(tenants_settlements, list)
     assert len(tenants_settlements) == 3
     for tenant_settlement in tenants_settlements:
